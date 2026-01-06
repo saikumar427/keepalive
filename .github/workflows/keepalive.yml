@@ -1,0 +1,22 @@
+name: Wake Up Render Server
+
+on:
+  schedule:
+    # Triggers every 5 minutes
+    - cron: '*/5 * * * *'
+  workflow_dispatch: # Allows manual trigger from Actions tab
+
+jobs:
+  ping_render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Keep Render Awake (45s Interval)
+        run: |
+          # Loop 6 times to cover the 5-minute gap
+          for i in {1..6}
+          do
+            echo "Pinging attempt $i..."
+            # -I fetches headers only (lighter on your server than loading full HTML)
+            curl -I https://attendance-tracker-yqg0.onrender.com/login
+            sleep 45
+          done
